@@ -4,12 +4,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Dio _dioWith(Map<String, String> fixtures) =>
-    Dio(BaseOptions(baseUrl: 'https://api.test'))..interceptors.add(
-      MockApiInterceptor(
-        load: (key) async =>
-            fixtures[key] ?? (throw FlutterError('Unable to load asset: $key')),
-      ),
-    );
+    Dio(BaseOptions(baseUrl: 'https://api.test'))
+      ..interceptors.add(
+        MockApiInterceptor(
+          load: (key) async =>
+              fixtures[key] ??
+              (throw FlutterError('Unable to load asset: $key')),
+        ),
+      );
 
 void main() {
   group('MockApiInterceptor', () {

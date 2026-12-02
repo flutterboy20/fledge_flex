@@ -10,8 +10,7 @@ typedef TokenRefresher = Future<AuthTokens?> Function(String refreshToken);
 /// It is a [QueuedInterceptor]: requests that fail together wait in line,
 /// so parallel 401s trigger a single refresh.
 class AuthInterceptor extends QueuedInterceptor {
-  new({required this._storage, Dio? retryDio})
-    : _retryDio = retryDio ?? Dio();
+  new({required this._storage, Dio? retryDio}) : _retryDio = retryDio ?? Dio();
 
   final TokenStorage _storage;
   final Dio _retryDio;

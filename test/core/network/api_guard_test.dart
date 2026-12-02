@@ -32,9 +32,7 @@ void main() {
     });
 
     test('maps timeouts to TimeoutFailure', () async {
-      final failure = await _failureOf(
-        _error(DioExceptionType.receiveTimeout),
-      );
+      final failure = await _failureOf(_error(DioExceptionType.receiveTimeout));
 
       expect(failure, const TimeoutFailure());
     });
@@ -55,23 +53,25 @@ void main() {
       expect(failure, const UnauthorizedFailure());
     });
 
-    test('maps other bad responses to ServerFailure with the API message',
-        () async {
-      final failure = await _failureOf(
-        _error(
-          DioExceptionType.badResponse,
-          status: 500,
-          data: {'message': 'boom'},
-        ),
-      );
+    test(
+      'maps other bad responses to ServerFailure with the API message',
+      () async {
+        final failure = await _failureOf(
+          _error(
+            DioExceptionType.badResponse,
+            status: 500,
+            data: {'message': 'boom'},
+          ),
+        );
 
-      expect(
-        failure,
-        isA<ServerFailure>()
-            .having((f) => f.message, 'message', 'boom')
-            .having((f) => f.statusCode, 'statusCode', 500),
-      );
-    });
+        expect(
+          failure,
+          isA<ServerFailure>()
+              .having((f) => f.message, 'message', 'boom')
+              .having((f) => f.statusCode, 'statusCode', 500),
+        );
+      },
+    );
 
     test('maps any other error to UnknownFailure', () async {
       final failure = await _failureOf(const FormatException('bad json'));

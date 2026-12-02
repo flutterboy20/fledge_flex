@@ -41,9 +41,7 @@ void main() {
   var refreshCalls = 0;
 
   setUpAll(() {
-    registerFallbackValue(
-      const AuthTokens(accessToken: '', refreshToken: ''),
-    );
+    registerFallbackValue(const AuthTokens(accessToken: '', refreshToken: ''));
   });
 
   setUp(() {
