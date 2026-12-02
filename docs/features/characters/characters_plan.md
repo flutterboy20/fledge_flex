@@ -27,6 +27,7 @@ Source: verbal ticket (2026-12-02)
 - Refresh failure with items shown: keep items, show a SnackBar (`BlocListener`). First-load failure: full `ErrorView`.
 - Status dot colors from a new `StatusColors` ThemeExtension in `core/theme` (light + dark), not hardcoded.
 - Keys: `character_grid`, `character_card_<id>`, `retry_button` (core `ErrorView` key renamed from `error_retry`, app-wide), `load_more_retry` (inline), `detail_screen`.
+- Android toolchain moved to Gradle 9.5.0 / AGP 9.3.1 / built-in Kotlin (`android.builtInKotlin=true`), release uses `proguard-android-optimize.txt`: Flutter 3.50.1 refuses older AGP/Gradle. Generated `*.g.dart`/`*.freezed.dart` excluded from analyze.
 - Detail always fetches by id (no `extra` passing); bad id (`/characters/abc`) → `RouteErrorPage` via `int.tryParse`.
 
 ## Code map

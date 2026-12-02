@@ -1,7 +1,6 @@
 {
     "@@locale": "es",
-    "homeTitle": "Inicio",
-    "homeWelcome": "Bienvenido a Fledge Flex",
+    "charactersTitle": "Personajes",
     "retry": "Intentar de nuevo",
     "emptyDefault": "Aún no hay nada aquí",
     "errorNetwork": "Sin conexión a internet. Revisa tu conexión e inténtalo de nuevo.",

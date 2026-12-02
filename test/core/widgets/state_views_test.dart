@@ -15,14 +15,14 @@ void main() {
       );
 
       expect(find.textContaining('internet'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('error_retry')));
+      await tester.tap(find.byKey(const Key('retry_button')));
       expect(retries, 1);
     });
 
     testWidgets('has no retry button without onRetry', (tester) async {
       await tester.pumpApp(const ErrorView(failure: UnknownFailure()));
 
-      expect(find.byKey(const Key('error_retry')), findsNothing);
+      expect(find.byKey(const Key('retry_button')), findsNothing);
     });
   });
 

@@ -29,7 +29,7 @@ class ErrorView extends StatelessWidget {
             if (onRetry != null) ...[
               const SizedBox(height: 16),
               FilledButton(
-                key: const Key('error_retry'),
+                key: const Key('retry_button'),
                 onPressed: onRetry,
                 child: Text(context.l10n.retry),
               ),

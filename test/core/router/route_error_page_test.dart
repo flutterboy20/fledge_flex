@@ -1,5 +1,5 @@
 import 'package:fledge_flex/core/router/route_error_page.dart';
-import 'package:fledge_flex/features/home/view/home_page.dart';
+import 'package:fledge_flex/features/characters/view/characters_page.dart';
 import 'package:fledge_flex/l10n/l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -13,7 +13,7 @@ void main() {
         errorBuilder: routeErrorBuilder,
         routes: [
           GoRoute(
-            path: HomePage.path,
+            path: CharactersPage.path,
             builder: (context, state) => const Text('home'),
           ),
         ],

@@ -1,6 +1,6 @@
 import 'package:fledge_flex/core/debug/error_reporter.dart';
 import 'package:fledge_flex/core/router/route_error_page.dart';
-import 'package:fledge_flex/features/home/view/home_page.dart';
+import 'package:fledge_flex/features/characters/view/characters_page.dart';
 import 'package:go_router/go_router.dart';
 
 /// The app's single router. Each page owns its path: `static const path`.
@@ -11,17 +11,17 @@ import 'package:go_router/go_router.dart';
 ///   final loggedIn = context.read<SessionCubit>().state.isLoggedIn;
 ///   final atLogin = state.matchedLocation == LoginPage.path;
 ///   if (!loggedIn && !atLogin) return LoginPage.path;
-///   if (loggedIn && atLogin) return HomePage.path;
+///   if (loggedIn && atLogin) return CharactersPage.path;
 ///   return null;
 /// },
 /// ```
 final GoRouter appRouter = GoRouter(
-  initialLocation: HomePage.path,
+  initialLocation: CharactersPage.path,
   errorBuilder: routeErrorBuilder,
   routes: [
     GoRoute(
-      path: HomePage.path,
-      builder: (context, state) => const HomePage(),
+      path: CharactersPage.path,
+      builder: (context, state) => const CharactersPage(),
     ),
   ],
 )..routerDelegate.addListener(_trackRoute);

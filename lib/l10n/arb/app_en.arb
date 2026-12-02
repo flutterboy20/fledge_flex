@@ -1,12 +1,8 @@
 {
     "@@locale": "en",
-    "homeTitle": "Home",
-    "@homeTitle": {
-        "description": "Title of the home page"
-    },
-    "homeWelcome": "Welcome to Fledge Flex",
-    "@homeWelcome": {
-        "description": "Welcome text on the home page"
+    "charactersTitle": "Characters",
+    "@charactersTitle": {
+        "description": "Title of the character grid screen"
     },
     "retry": "Try again",
     "@retry": {

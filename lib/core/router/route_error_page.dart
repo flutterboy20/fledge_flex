@@ -1,5 +1,5 @@
 import 'package:fledge_flex/core/debug/agent_log.dart';
-import 'package:fledge_flex/features/home/view/home_page.dart';
+import 'package:fledge_flex/features/characters/view/characters_page.dart';
 import 'package:fledge_flex/l10n/l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -42,7 +42,7 @@ class RouteErrorPage extends StatelessWidget {
               const SizedBox(height: 16),
               FilledButton(
                 key: const Key('route_error_home'),
-                onPressed: () => context.go(HomePage.path),
+                onPressed: () => context.go(CharactersPage.path),
                 child: Text(l10n.goHome),
               ),
             ],
