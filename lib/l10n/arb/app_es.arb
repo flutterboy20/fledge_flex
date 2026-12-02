@@ -9,5 +9,13 @@
     "errorServer": "Algo salió mal de nuestro lado. Inténtalo más tarde.",
     "errorUnknown": "Algo salió mal. Inténtalo de nuevo.",
     "errorPageNotFound": "Esta página no existe.",
-    "goHome": "Ir al inicio"
+    "goHome": "Ir al inicio",
+    "statusAlive": "Vivo",
+    "statusDead": "Muerto",
+    "statusUnknown": "Desconocido",
+    "detailStatus": "Estado",
+    "detailSpecies": "Especie",
+    "detailGender": "Género",
+    "detailOrigin": "Origen",
+    "detailLocation": "Última ubicación conocida"
 }

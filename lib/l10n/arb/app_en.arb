@@ -39,5 +39,37 @@
     "goHome": "Go to home",
     "@goHome": {
         "description": "Button label to navigate to the home page"
+    },
+    "statusAlive": "Alive",
+    "@statusAlive": {
+        "description": "Character status: alive"
+    },
+    "statusDead": "Dead",
+    "@statusDead": {
+        "description": "Character status: dead"
+    },
+    "statusUnknown": "Unknown",
+    "@statusUnknown": {
+        "description": "Character status: unknown"
+    },
+    "detailStatus": "Status",
+    "@detailStatus": {
+        "description": "Detail screen label for the character's status"
+    },
+    "detailSpecies": "Species",
+    "@detailSpecies": {
+        "description": "Detail screen label for the character's species"
+    },
+    "detailGender": "Gender",
+    "@detailGender": {
+        "description": "Detail screen label for the character's gender"
+    },
+    "detailOrigin": "Origin",
+    "@detailOrigin": {
+        "description": "Detail screen label for where the character comes from"
+    },
+    "detailLocation": "Last known location",
+    "@detailLocation": {
+        "description": "Detail screen label for where the character was last seen"
     }
 }

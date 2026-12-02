@@ -15,6 +15,9 @@ _Character _$CharacterFromJson(Map<String, dynamic> json) => _Character(
     unknownValue: CharacterStatus.unknown,
   ),
   species: json['species'] as String,
+  gender: json['gender'] as String,
+  origin: CharacterPlace.fromJson(json['origin'] as Map<String, dynamic>),
+  location: CharacterPlace.fromJson(json['location'] as Map<String, dynamic>),
   image: json['image'] as String,
 );
 
@@ -24,6 +27,9 @@ Map<String, dynamic> _$CharacterToJson(_Character instance) =>
       'name': instance.name,
       'status': _$CharacterStatusEnumMap[instance.status]!,
       'species': instance.species,
+      'gender': instance.gender,
+      'origin': instance.origin,
+      'location': instance.location,
       'image': instance.image,
     };
 
@@ -32,3 +38,9 @@ const _$CharacterStatusEnumMap = {
   CharacterStatus.dead: 'Dead',
   CharacterStatus.unknown: 'unknown',
 };
+
+_CharacterPlace _$CharacterPlaceFromJson(Map<String, dynamic> json) =>
+    _CharacterPlace(name: json['name'] as String);
+
+Map<String, dynamic> _$CharacterPlaceToJson(_CharacterPlace instance) =>
+    <String, dynamic>{'name': instance.name};

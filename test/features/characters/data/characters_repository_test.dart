@@ -57,6 +57,9 @@ void main() {
                 name: 'Rick Sanchez',
                 status: CharacterStatus.alive,
                 species: 'Human',
+                gender: 'Male',
+                origin: CharacterPlace(name: 'Earth (C-137)'),
+                location: CharacterPlace(name: 'Citadel of Ricks'),
                 image:
                     'https://rickandmortyapi.com/api/character/avatar/1.jpeg',
               ),
@@ -65,6 +68,9 @@ void main() {
                 name: 'Adjudicator Rick',
                 status: CharacterStatus.dead,
                 species: 'Human',
+                gender: 'Male',
+                origin: CharacterPlace(name: 'unknown'),
+                location: CharacterPlace(name: 'Citadel of Ricks'),
                 image:
                     'https://rickandmortyapi.com/api/character/avatar/8.jpeg',
               ),
@@ -73,6 +79,9 @@ void main() {
                 name: 'Agency Director',
                 status: CharacterStatus.unknown,
                 species: 'Human',
+                gender: 'Male',
+                origin: CharacterPlace(name: 'Earth (Replacement Dimension)'),
+                location: CharacterPlace(name: 'Earth (Replacement Dimension)'),
                 image:
                     'https://rickandmortyapi.com/api/character/avatar/9.jpeg',
               ),

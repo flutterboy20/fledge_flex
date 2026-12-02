@@ -123,12 +123,12 @@ return loaded(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( AppFailure failure)?  failure,TResult Function( List<Character> items,  int? nextPage)?  loaded,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  loading,TResult Function( AppFailure failure)?  failure,TResult Function( List<Character> items,  int? nextPage,  bool isLoadingMore,  AppFailure? loadMoreFailure,  AppFailure? refreshFailure)?  loaded,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case CharactersLoading() when loading != null:
 return loading();case CharactersFailure() when failure != null:
 return failure(_that.failure);case CharactersLoaded() when loaded != null:
-return loaded(_that.items,_that.nextPage);case _:
+return loaded(_that.items,_that.nextPage,_that.isLoadingMore,_that.loadMoreFailure,_that.refreshFailure);case _:
   return orElse();
 
 }
@@ -146,12 +146,12 @@ return loaded(_that.items,_that.nextPage);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( AppFailure failure)  failure,required TResult Function( List<Character> items,  int? nextPage)  loaded,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  loading,required TResult Function( AppFailure failure)  failure,required TResult Function( List<Character> items,  int? nextPage,  bool isLoadingMore,  AppFailure? loadMoreFailure,  AppFailure? refreshFailure)  loaded,}) {final _that = this;
 switch (_that) {
 case CharactersLoading():
 return loading();case CharactersFailure():
 return failure(_that.failure);case CharactersLoaded():
-return loaded(_that.items,_that.nextPage);}
+return loaded(_that.items,_that.nextPage,_that.isLoadingMore,_that.loadMoreFailure,_that.refreshFailure);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -165,12 +165,12 @@ return loaded(_that.items,_that.nextPage);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( AppFailure failure)?  failure,TResult? Function( List<Character> items,  int? nextPage)?  loaded,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  loading,TResult? Function( AppFailure failure)?  failure,TResult? Function( List<Character> items,  int? nextPage,  bool isLoadingMore,  AppFailure? loadMoreFailure,  AppFailure? refreshFailure)?  loaded,}) {final _that = this;
 switch (_that) {
 case CharactersLoading() when loading != null:
 return loading();case CharactersFailure() when failure != null:
 return failure(_that.failure);case CharactersLoaded() when loaded != null:
-return loaded(_that.items,_that.nextPage);case _:
+return loaded(_that.items,_that.nextPage,_that.isLoadingMore,_that.loadMoreFailure,_that.refreshFailure);case _:
   return null;
 
 }
@@ -282,7 +282,7 @@ as AppFailure,
 
 
 class CharactersLoaded implements CharactersState {
-  const CharactersLoaded({required  List<Character> items, this.nextPage}): _items = items;
+  const CharactersLoaded({required  List<Character> items, this.nextPage, this.isLoadingMore = false, this.loadMoreFailure, this.refreshFailure}): _items = items;
   
 
  final  List<Character> _items;
@@ -293,6 +293,9 @@ class CharactersLoaded implements CharactersState {
 }
 
  final  int? nextPage;
+@JsonKey() final  bool isLoadingMore;
+ final  AppFailure? loadMoreFailure;
+ final  AppFailure? refreshFailure;
 
 /// Create a copy of CharactersState
 /// with the given fields replaced by the non-null parameter values.
@@ -304,18 +307,18 @@ $CharactersLoadedCopyWith<CharactersLoaded> get copyWith => _$CharactersLoadedCo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is CharactersLoaded&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.nextPage, nextPage) || other.nextPage == nextPage));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CharactersLoaded&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.nextPage, nextPage) || other.nextPage == nextPage)&&(identical(other.isLoadingMore, isLoadingMore) || other.isLoadingMore == isLoadingMore)&&(identical(other.loadMoreFailure, loadMoreFailure) || other.loadMoreFailure == loadMoreFailure)&&(identical(other.refreshFailure, refreshFailure) || other.refreshFailure == refreshFailure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),nextPage);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),nextPage,isLoadingMore,loadMoreFailure,refreshFailure);
 }
 
 @override
 String toString() {
-    return 'CharactersState.loaded(items: $items, nextPage: $nextPage)';
+    return 'CharactersState.loaded(items: $items, nextPage: $nextPage, isLoadingMore: $isLoadingMore, loadMoreFailure: $loadMoreFailure, refreshFailure: $refreshFailure)';
 }
 
 
@@ -326,7 +329,7 @@ abstract mixin class $CharactersLoadedCopyWith<$Res> implements $CharactersState
   factory $CharactersLoadedCopyWith(CharactersLoaded value, $Res Function(CharactersLoaded) _then) = _$CharactersLoadedCopyWithImpl;
 @useResult
 $Res call({
- List<Character> items, int? nextPage
+ List<Character> items, int? nextPage, bool isLoadingMore, AppFailure? loadMoreFailure, AppFailure? refreshFailure
 });
 
 
@@ -343,11 +346,14 @@ class _$CharactersLoadedCopyWithImpl<$Res>
 
 /// Create a copy of CharactersState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? items = null,Object? nextPage = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? items = null,Object? nextPage = freezed,Object? isLoadingMore = null,Object? loadMoreFailure = freezed,Object? refreshFailure = freezed,}) {
   return _then(CharactersLoaded(
 items: null == items ? _self._items : items // ignore: cast_nullable_to_non_nullable
 as List<Character>,nextPage: freezed == nextPage ? _self.nextPage : nextPage // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,isLoadingMore: null == isLoadingMore ? _self.isLoadingMore : isLoadingMore // ignore: cast_nullable_to_non_nullable
+as bool,loadMoreFailure: freezed == loadMoreFailure ? _self.loadMoreFailure : loadMoreFailure // ignore: cast_nullable_to_non_nullable
+as AppFailure?,refreshFailure: freezed == refreshFailure ? _self.refreshFailure : refreshFailure // ignore: cast_nullable_to_non_nullable
+as AppFailure?,
   ));
 }
 
