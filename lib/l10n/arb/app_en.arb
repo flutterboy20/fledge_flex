@@ -1,0 +1,47 @@
+{
+    "@@locale": "en",
+    "homeTitle": "Home",
+    "@homeTitle": {
+        "description": "Title of the home page"
+    },
+    "homeWelcome": "Welcome to Fledge Flex",
+    "@homeWelcome": {
+        "description": "Welcome text on the home page"
+    },
+    "retry": "Try again",
+    "@retry": {
+        "description": "Button label to retry a failed action"
+    },
+    "emptyDefault": "Nothing here yet",
+    "@emptyDefault": {
+        "description": "Default message for an empty list or screen"
+    },
+    "errorNetwork": "No internet connection. Check your connection and try again.",
+    "@errorNetwork": {
+        "description": "Shown when the device has no network connection"
+    },
+    "errorTimeout": "The server is taking too long. Try again.",
+    "@errorTimeout": {
+        "description": "Shown when a request times out"
+    },
+    "errorUnauthorized": "Your session has expired. Please sign in again.",
+    "@errorUnauthorized": {
+        "description": "Shown when the session is no longer valid"
+    },
+    "errorServer": "Something went wrong on our side. Try again later.",
+    "@errorServer": {
+        "description": "Shown when the server returns an error"
+    },
+    "errorUnknown": "Something went wrong. Try again.",
+    "@errorUnknown": {
+        "description": "Shown for an unexpected error"
+    },
+    "errorPageNotFound": "This page doesn't exist.",
+    "@errorPageNotFound": {
+        "description": "Shown when navigating to an unknown route"
+    },
+    "goHome": "Go to home",
+    "@goHome": {
+        "description": "Button label to navigate to the home page"
+    }
+}
