@@ -8,14 +8,11 @@ import 'package:flutter_test/flutter_test.dart';
 class _TestCubit extends Cubit<String> with SafeRun<String> {
   new() : super('initial');
 
-  Future<void> loadOk() => safeRun(
-    '[_TestCubit.loadOk]',
-    onError: (failure) => 'failure',
-    () async {
-      emit('loading');
-      emit('done');
-    },
-  );
+  Future<void> loadOk() =>
+      safeRun('[_TestCubit.loadOk]', onError: (failure) => 'failure', () async {
+        emit('loading');
+        emit('done');
+      });
 
   Future<void> loadThenThrow() => safeRun(
     '[_TestCubit.loadThenThrow]',

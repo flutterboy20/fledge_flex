@@ -50,3 +50,5 @@ App settings (skills read these; change them here when the app changes):
 <!-- Facts specific to this app: API quirks, product decisions, gotchas. Keep it short. -->
 - Crash tool: not set up yet (reportError only logs)
 - API: Rick and Morty REST API (`https://rickandmortyapi.com/api`), public, no auth.
+- Test device: Nokia G21, Android 13 (`319655XA12C2400028`).
+- Deep links (Android only): `fledgeflex://app/<path>`, e.g. `fledgeflex://app/characters/1`.

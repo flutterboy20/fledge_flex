@@ -27,10 +27,7 @@ class AppNetworkImage extends StatelessWidget {
     Widget box({Widget? child}) => SizedBox(
       width: width,
       height: height,
-      child: ColoredBox(
-        color: colors.surfaceContainerHighest,
-        child: child,
-      ),
+      child: ColoredBox(color: colors.surfaceContainerHighest, child: child),
     );
     return Image.network(
       url,

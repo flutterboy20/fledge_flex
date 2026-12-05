@@ -22,8 +22,21 @@ abstract class Character with _$Character {
     @JsonKey(unknownEnumValue: CharacterStatus.unknown)
     required CharacterStatus status,
     required String species,
+    required String gender,
+    required CharacterPlace origin,
+
+    /// Last known location.
+    required CharacterPlace location,
     required String image,
   }) = _Character;
 
   factory fromJson(Map<String, dynamic> json) => _$CharacterFromJson(json);
+}
+
+/// `origin` / `location` of a character: only the name is used.
+@freezed
+abstract class CharacterPlace with _$CharacterPlace {
+  const factory({required String name}) = _CharacterPlace;
+
+  factory fromJson(Map<String, dynamic> json) => _$CharacterPlaceFromJson(json);
 }
